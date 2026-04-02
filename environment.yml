@@ -1,0 +1,70 @@
+name: qiime2
+channels:
+  - qiime2
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - qiime2=2024.2
+  - qiime2plugins.qiime2.plugins
+  - q2templates
+  - q2cli
+  # Core diversity plugins
+  - q2-diversity
+  - q2-diversity-lib
+  # Taxonomic classification
+  - q2-feature-classifier
+  - q2-taxa
+  # Sequence quality and processing
+  - q2-quality-filter
+  - q2-cutadapt
+  # Statistics
+  - q2-stats
+  # Visualization
+  - emperor
+  - q2-emperor
+  # Dependencies
+  - python=3.9
+  - matplotlib
+  - pandas
+  - scipy
+  - numpy
+  - biom-format
+  - h5py
+  # For sequence alignment
+  - mafft
+  - fasttree
+  - raxml
+  - iqtree
+  # For ITS analysis (optional)
+  - itsxpress
+  # For deblur alternative
+  - deblur
+  # Optional: for machine learning
+  - q2-sample-classifier
+  - scikit-learn
+  # Testing/validation
+  - pytest
+  - seaborn
+  - plotnine
+  - qiime2::q2-longitudinal
+  - qiime2::q2-gneiss
+
+# For GPU acceleration (if available)
+# - cudatoolkit
+# - libnvrtc
+
+#pip:
+#  - qiime2
+#  - q2templates
+
+variables:
+  QIIME2_VERSION: "2024.2"
+
+# To create this environment:
+# conda env create -f environment.yml
+# conda activate qiime2
+#
+# Or with micromamba:
+# micromamba env create -f environment.yml
+# micromamba activate qiime2
